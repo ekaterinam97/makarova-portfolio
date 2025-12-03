@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Екатерина Макарова | Дизайн для бизнеса</title>
+    <meta name="description" content="Дизайн коммерческих предложений, презентаций и визуальных решений для бизнеса. Минимализм. Функциональность. Эстетика.">
+    
+    <!-- Иконки и шрифты -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚫</text></svg>">
+    
+    <!-- CSS для анимаций -->
+    <style>
+        /* CSS переменные для анимаций */
+        :root {
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-duration: 0.4s;
+        }
+        
+        /* Анимация появления */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Инициализация анимаций */
+        body.loaded .hero-content > * {
+            animation: fadeInUp 0.8s var(--transition-smooth) forwards;
+            opacity: 0;
+        }
+        
+        body.loaded .hero-content h1 { animation-delay: 0.2s; }
+        body.loaded .hero-content .hero-description { animation-delay: 0.4s; }
+        body.loaded .hero-content .hero-stats { animation-delay: 0.6s; }
+        body.loaded .hero-content .hero-buttons { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <span class="logo-bold">MAKAROVA</span>
+                <span class="logo-light">DESIGN</span>
+            </div>
+            <div class="preloader-line">
+                <div class="preloader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ШАПКА -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <!-- Логотип -->
+                <a href="#" class="logo" data-scroll-to="home">
+                    <span class="logo-bold">MAKAROVA</span>
+                    <span class="logo-light">DESIGN</span>
+                </a>
+
+                <!-- Главное меню -->
+                <div class="nav-menu">
+                    <a href="#portfolio" class="nav-link" data-scroll-to="portfolio">Портфолио</a>
+                    <a href="#about" class="nav-link" data-scroll-to="about">Обо мне</a>
+                    <a href="#testimonials" class="nav-link" data-scroll-to="testimonials">Отзывы</a>
+                    <a href="#contact" class="nav-link" data-scroll-to="contact">Контакты</a>
+                    
+                    <!-- Кнопка "Связаться" с выпадающим меню -->
+                    <div class="dropdown">
+                        <button class="nav-link dropdown-btn">
+                            Связаться <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="https://t.me/ВАШ_ТЕЛЕГРАМ" target="_blank" class="dropdown-item">
+                                <i class="fab fa-telegram"></i> Telegram
+                            </a>
+                            <a href="https://wa.me/ВАШ_WHATSAPP" target="_blank" class="dropdown-item">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Кнопка "Резюме" -->
+                    <a href="resume.pdf" download class="btn-resume">
+                        <i class="fas fa-download"></i> Резюме
+                    </a>
+                </div>
+
+                <!-- Мобильное меню -->
+                <button class="menu-toggle" id="menuToggle">
+                    <span class="menu-toggle-line"></span>
+                    <span class="menu-toggle-line"></span>
+                    <span class="menu-toggle-line"></span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Мобильное меню (полный экран) -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-header">
+                <div class="logo">
+                    <span class="logo-bold">MAKAROVA</span>
+                    <span class="logo-light">DESIGN</span>
+                </div>
+                <button class="close-menu" id="closeMenu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-menu-content">
+                <a href="#portfolio" class="mobile-nav-link" data-scroll-to="portfolio">Портфолио</a>
+                <a href="#about" class="mobile-nav-link" data-scroll-to="about">Обо мне</a>
+                <a href="#testimonials" class="mobile-nav-link" data-scroll-to="testimonials">Отзывы</a>
+                <a href="#contact" class="mobile-nav-link" data-scroll-to="contact">Контакты</a>
+                
+                <div class="mobile-contacts">
+                    <a href="https://t.me/ВАШ_ТЕЛЕГРАМ" target="_blank" class="mobile-contact-link">
+                        <i class="fab fa-telegram"></i> Telegram
+                    </a>
+                    <a href="https://wa.me/ВАШ_WHATSAPP" target="_blank" class="mobile-contact-link">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+                
+                <a href="resume.pdf" download class="btn-resume-mobile">
+                    <i class="fas fa-download"></i> Скачать резюме (PDF)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <!-- Левая колонка - Фото (уменьшено) -->
+                <div class="hero-photo">
+                    <div class="photo-frame">
+                        <div class="photo-placeholder compact">
+                            <!-- Вставьте ваше фото здесь -->
+                            <div class="photo-content">
+                                <!-- Можно заменить на <img src="images/your-photo.jpg" alt="Екатерина Макарова"> -->
+                                <div class="placeholder-text">
+                                    <i class="fas fa-user"></i>
+                                    <p>Фото Екатерины Макаровой</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="photo-decoration"></div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка - Контент (ОБНОВЛЁННЫЙ) -->
+                <div class="hero-content">
+                    <!-- Плашка "Дизайнер" -->
+                    <div class="designer-badge">
+                        Дизайнер
+                    </div>
+                    
+                    <!-- Имя -->
+                    <h1 class="hero-title">
+                        Екатерина Макарова
+                    </h1>
+                    
+                    <!-- Описание -->
+                    <p class="hero-description">
+                        Я делаю дизайн, который помогает бизнесу выглядеть профессионально и продавать больше. Люблю лаконичную типографику, аккуратную иерархию и чистую композицию. Работаю с маркетологами, владельцами бизнеса и стартапами.
+                    </p>
+                    
+                    <!-- Цифры (ОБНОВЛЁННЫЕ) -->
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="200">0</span>
+                            <span class="stat-label">клиентов</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="7">0</span>
+                            <span class="stat-label">лет опыта</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">исполнительность</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Кнопки -->
+                    <div class="hero-buttons">
+                        <a href="#portfolio" class="btn-primary" data-scroll-to="portfolio">
+                            <span class="btn-text">Посмотреть портфолио</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <button class="btn-secondary" id="contactTrigger">
+                            <span class="btn-text">Связаться со мной</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- АНИМИРОВАННАЯ ГАЛЕРЕЯ (ОБНОВЛЁННАЯ) -->
+    <section class="featured-gallery compact">
+        <div class="container">
+          <!--   <h2 class="section-title">Избранные работы</h2>
+            <p class="section-subtitle">Постоянно обновляющаяся подборка проектов</p> -->
+            
+            <div class="continuous-gallery">
+                <div class="gallery-track" id="galleryTrack">
+                    <!-- Работы будут добавлены через JavaScript -->
+                </div>
+            </div>
+            
+            <div class="text-center mt-40">
+                <a href="#portfolio" class="btn-secondary" data-scroll-to="portfolio">
+                    <span class="btn-text">Смотреть все работы</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОРТФОЛИО С КАТЕГОРИЯМИ -->
+    <section id="portfolio" class="portfolio-section compact">
+        <div class="container">
+            <h2 class="section-title">Портфолио</h2>
+            <p class="section-subtitle">Работы по категориям</p>
+            
+            <!-- Категории (кнопки меньше) -->
+            <div class="portfolio-categories compact">
+                <div class="categories-container">
+                    <div class="swiper categories-swiper">
+                        <div class="swiper-wrapper">
+                            <button class="swiper-slide category-btn compact active" data-category="all">
+                                Все работы
+                            </button>
+                            <button class="swiper-slide category-btn compact" data-category="commercial">
+                                Коммерческие предложения
+                            </button>
+                            <button class="swiper-slide category-btn compact" data-category="presentations">
+                                Презентации
+                            </button>
+                            <button class="swiper-slide category-btn compact" data-category="avito">
+                                Дизайн для Авито
+                            </button>
+                            <button class="swiper-slide category-btn compact" data-category="posters">
+                                Постеры и афиши
+                            </button>
+                            <button class="swiper-slide category-btn compact" data-category="social">
+                                Соцсети
+                            </button>
+                            <button class="swiper-slide category-btn compact" data-category="marketplace">
+                                Карточки для МП
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Сетка работ (карточки меньше, без подписей) -->
+            <div class="portfolio-grid compact" id="portfolioGrid">
+                <!-- Карточки будут заполнены через JavaScript -->
+            </div>
+            
+            <!-- Кнопка "Показать еще" -->
+            <div class="text-center mt-60" id="loadMoreContainer">
+                <button class="btn-secondary" id="loadMoreBtn">
+                    <span class="btn-text">Показать еще работы</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОБО МНЕ (ОБНОВЛЁННЫЙ) -->
+    <section id="about" class="about-section compact">
+        <div class="container">
+            <h2 class="section-title">Обо мне</h2>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="about-intro">
+                        <h3>Специализация и подход</h3>
+                        <p>Более 7 лет создаю дизайн, который работает на бизнес. Специализируюсь на коммерческих решениях — от презентаций для инвесторов до карточек товаров для маркетплейсов.</p>
+                        <p>Мой подход строится на понимании бизнес-задач, целевой аудитории и ключевых метрик. Каждый проект — это баланс эстетики и функциональности.</p>
+                    </div>
+                    
+                    <!-- Направления работы в 2 колонки с иконками -->
+                    <div class="skills-grid">
+                        <h3>Направления работы:</h3>
+                        <div class="skills-columns">
+                            <div class="skill-column">
+                                <div class="skill-item" data-description="Дизайн коммерческих предложений для B2B и B2C сегмента. Структурированная подача информации, инфографика, верстка.">
+                                    <i class="fas fa-file-contract"></i>
+                                    <span>Коммерческие предложения</span>
+                                </div>
+                                <div class="skill-item" data-description="Инвестиционные и бизнес-презентации. Визуализация данных, создание убедительных слайдов.">
+                                    <i class="fas fa-presentation"></i>
+                                    <span>Презентации</span>
+                                </div>
+                                <div class="skill-item" data-description="Брендбуки, полиграфия, печатные материалы. Подготовка к печати, верстка каталогов.">
+                                    <i class="fas fa-print"></i>
+                                    <span>Полиграфия</span>
+                                </div>
+                            </div>
+                            <div class="skill-column">
+                                <div class="skill-item" data-description="Контент для соцсетей, шаблоны для Instagram, Facebook. Создание единого визуального стиля.">
+                                    <i class="fas fa-hashtag"></i>
+                                    <span>Соцсети</span>
+                                </div>
+                                <div class="skill-item" data-description="Карточки товаров для Wildberries, OZON, Яндекс.Маркет. Оптимизация под алгоритмы маркетплейсов.">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>Маркетплейсы</span>
+                                </div>
+                                <div class="skill-item" data-description="Дизайн объявлений для Avito. Повышение конверсии через качественный визуал.">
+                                    <i class="fas fa-tag"></i>
+                                    <span>Дизайн для Avito</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Кнопка резюме -->
+                    <div class="about-cta">
+                        <a href="resume.pdf" download class="btn-primary">
+                            <i class="fas fa-download"></i>
+                            <span>Скачать резюме (PDF)</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Правая колонка - статистика -->
+                <div class="about-image">
+                    <div class="about-stats-compact">
+                        <div class="stat-block-compact">
+                            <span class="stat-large">98%</span>
+                            <span class="stat-small">довольных клиентов</span>
+                        </div>
+                        <div class="stat-block-compact">
+                            <span class="stat-large">24ч</span>
+                            <span class="stat-small">макс. срок ответа</span>
+                        </div>
+                        <div class="stat-block-compact">
+                            <span class="stat-large">5+</span>
+                            <span class="stat-small">дизайнеров в команде</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОТЗЫВЫ КЛИЕНТОВ (ОБНОВЛЁННЫЕ) -->
+    <section id="testimonials" class="testimonials-section compact">
+        <div class="container">
+            <h2 class="section-title">Отзывы клиентов</h2>
+            <p class="section-subtitle">Что говорят заказчики о сотрудничестве</p>
+            
+            <div class="testimonials-grid">
+                <div class="swiper testimonials-swiper">
+                    <div class="swiper-wrapper">
+                        <!-- Отзывы будут заполнены через JavaScript -->
+                    </div>
+                    
+                    <!-- Навигация -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    
+                    <!-- Пагинация -->
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СВЯЗАТЬСЯ СО МНОЙ (ОБНОВЛЁННЫЙ) -->
+    <section id="contact" class="contact-section compact">
+        <div class="container">
+            <h2 class="section-title">Связаться со мной</h2>
+            <p class="section-subtitle">Готова обсудить ваш проект или сотрудничество</p>
+            
+            <div class="contact-content compact">
+                <!-- Контакты -->
+                <div class="contact-info compact">
+                    <div class="contact-items">
+                        <a href="https://wa.me/ВАШ_WHATSAPP" target="_blank" class="contact-item compact">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>WhatsApp</h4>
+                                <p>+7 916 123-45-67</p>
+                                <span class="contact-link">Написать в WhatsApp →</span>
+                            </div>
+                        </a>
+                        
+                        <a href="https://t.me/ВАШ_ТЕЛЕГРАМ" target="_blank" class="contact-item compact">
+                            <div class="contact-icon">
+                                <i class="fab fa-telegram"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Telegram</h4>
+                                <p>@makarova_design</p>
+                                <span class="contact-link">Написать в Telegram →</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Форма (упрощённая) -->
+                <div class="contact-form compact">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Имя *</label>
+                            <input type="text" id="name" name="name" required placeholder="Ваше имя">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact">Способ связи *</label>
+                            <select id="contact" name="contact" required>
+                                <option value="" disabled selected>Выберите способ связи</option>
+                                <option value="telegram">Telegram</option>
+                                <option value="whatsapp">WhatsApp</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactValue">Контактные данные *</label>
+                            <input type="text" id="contactValue" name="contactValue" required placeholder="@username или +7 999 123-45-67">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Короткое описание задачи *</label>
+                            <textarea id="message" name="message" required rows="3" placeholder="Опишите ваш проект или задачу"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary full-width">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Отправить заявку</span>
+                        </button>
+                        
+                        <p class="form-note">Отвечу в течение 24 часов</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Логотип и имя -->
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-bold">MAKAROVA</span>
+                        <span class="logo-light">DESIGN</span>
+                    </div>
+                    <p class="footer-name">Екатерина Макарова</p>
+                    <p class="footer-tagline">Дизайн для бизнеса</p>
+                </div>
+                
+                <!-- Навигация -->
+                <div class="footer-nav">
+                    <h4>Навигация</h4>
+                    <a href="#portfolio" data-scroll-to="portfolio">Портфолио</a>
+                    <a href="#about" data-scroll-to="about">Обо мне</a>
+                    <a href="#testimonials" data-scroll-to="testimonials">Отзывы</a>
+                    <a href="#contact" data-scroll-to="contact">Контакты</a>
+                </div>
+                
+                <!-- Контакты -->
+                <div class="footer-contacts">
+                    <h4>Контакты</h4>
+                    <div class="contact-links">
+                        <a href="https://t.me/ВАШ_ТЕЛЕГРАМ" target="_blank">Telegram</a>
+                        <a href="https://wa.me/ВАШ_WHATSAPP" target="_blank">WhatsApp</a>
+                    </div>
+                </div>
+                
+                <!-- Соцсети -->
+                <div class="footer-social">
+                    <h4>Соцсети</h4>
+                    <div class="social-links">
+                        <a href="https://t.me/ВАШ_ТЕЛЕГРАМ" target="_blank" aria-label="Telegram">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="https://wa.me/ВАШ_WHATSAPP" target="_blank" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.behance.net/makarova" target="_blank" aria-label="Behance">
+                            <i class="fab fa-behance"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">
+                    © <span id="currentYear">2024</span> Екатерина Макарова. Все права защищены.
+                </p>
+                <p class="footer-note">Дизайн коммерческих предложений и презентаций</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО (ОБНОВЛЁННОЕ) -->
+    <div class="modal-overlay compact" id="projectModal">
+        <div class="modal-container compact">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-content">
+                <!-- Левая часть - Галерея -->
+                <div class="modal-gallery">
+                    <div class="swiper modal-swiper">
+                        <div class="swiper-wrapper">
+                            <!-- Слайды заполняются через JavaScript -->
+                        </div>
+                        
+                        <!-- Навигация -->
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                        
+                        <!-- Пагинация -->
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+                
+                <!-- Правая часть - Информация -->
+                <div class="modal-info">
+                    <div class="modal-header">
+                        <h2 id="modalTitle">Название проекта</h2>
+                        <span class="modal-category" id="modalCategory">Категория</span>
+                    </div>
+                    
+                    <div class="modal-details">
+                        <div class="detail-item">
+                            <h3><span class="detail-number">01</span> Цель проекта</h3>
+                            <p id="modalGoal">Цель проекта будет здесь</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h3><span class="detail-number">02</span> Что было сделано</h3>
+                            <p id="modalWork">Описание работ будет здесь</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h3><span class="detail-number">03</span> Срок реализации</h3>
+                            <p id="modalTimeframe">Сроки будут здесь</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h3><span class="detail-number">04</span> Описание</h3>
+                            <p id="modalDescription">Подробное описание будет здесь</p>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-tags" id="modalTags">
+                        <!-- Теги заполняются через JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЕ -->
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <i class="fas fa-check-circle"></i>
+            <p>Заявка успешно отправлена! Я свяжусь с вами в течение 24 часов.</p>
+        </div>
+    </div>
+
+    <!-- ПОДКЛЮЧЕНИЕ СКРИПТОВ -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+	<!-- Подключаем после main.js -->
+<script src="js/gallery.js"></script>
+
+	<!-- Полноэкранный просмотр изображений -->
+<div class="fullscreen-overlay" id="fullscreen-overlay">
+    <button class="fullscreen-close" id="fullscreen-close">
+        <i class="fas fa-times"></i>
+    </button>
+    <button class="fullscreen-nav fullscreen-prev" id="fullscreen-prev">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+    <img class="fullscreen-image" id="fullscreen-image" src="" alt="">
+    <button class="fullscreen-nav fullscreen-next" id="fullscreen-next">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+    <div class="fullscreen-counter" id="fullscreen-counter">1 / 3</div>
+</div>
+<!-- Полноэкранная галерея -->
+<div class="fullscreen-gallery" id="fullscreenGallery">
+    <button class="close-fullscreen" id="closeFullscreen">
+        <i class="fas fa-times"></i>
+    </button>
+    
+    <div class="fullscreen-nav">
+        <button class="fullscreen-prev" id="fullscreenPrev">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="fullscreen-next" id="fullscreenNext">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+    
+    <div class="fullscreen-slides" id="fullscreenSlides">
+        <!-- Слайды будут добавляться через JavaScript -->
+    </div>
+    
+    <div class="fullscreen-pagination" id="fullscreenPagination">
+        <!-- Точки будут добавляться через JavaScript -->
+    </div>
+</div>
+<script>
+// ВСТАВЬ ЭТОТ КОД ПРЯМО ПЕРЕД </body>
+(() => {
+    console.log('🔥 ГАЛЕРЕЯ ЗАГРУЖАЕТСЯ 🔥');
+    
+    // 1. Создаем HTML
+    const galleryHTML = `
+        <div id="fullGallery" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.96);z-index:99999;align-items:center;justify-content:center;">
+            <button onclick="closeGallery()" style="position:absolute;top:25px;right:25px;background:black;color:white;border:2px solid white;width:45px;height:45px;font-size:22px;cursor:pointer;z-index:100000;">✕</button>
+            <img id="fullImage" style="max-width:92%;max-height:85vh;">
+        </div>
+    `;
+    
+    document.body.insertAdjacentHTML('beforeend', galleryHTML);
+    
+    // 2. Функции
+    window.openGallery = function(src) {
+        console.log('Открываем:', src);
+        document.getElementById('fullImage').src = src;
+        document.getElementById('fullGallery').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    };
+    
+    window.closeGallery = function() {
+        document.getElementById('fullGallery').style.display = 'none';
+        document.body.style.overflow = '';
+    };
+    
+    // 3. Клик на фон тоже закрывает
+    document.getElementById('fullGallery').onclick = function(e) {
+        if (e.target === this) closeGallery();
+    };
+    
+    // 4. Escape закрывает
+    document.onkeydown = function(e) {
+        if (e.key === 'Escape') closeGallery();
+    };
+    
+    // 5. Делаем фото кликабельными
+    setInterval(() => {
+        const modal = document.getElementById('projectModal');
+        if (modal && (modal.classList.contains('active') || modal.style.display === 'flex')) {
+            document.querySelectorAll('.modal-swiper img, .modal-gallery img').forEach(img => {
+                if (!img.dataset.galleryEnabled) {
+                    img.style.cursor = 'zoom-in';
+                    img.onclick = (e) => {
+                        e.stopPropagation();
+                        openGallery(img.src);
+                    };
+                    img.dataset.galleryEnabled = 'true';
+                }
+            });
+        }
+    }, 1000);
+    
+    console.log('✅ ГАЛЕРЕЯ ГОТОВА! Кликни на фото в модалке');
+})();
+</script>
+</body>
+</html>
